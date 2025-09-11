@@ -1,109 +1,126 @@
-<html contenteditable="false"><head><style>a{text-decoration:none;color:#464feb}</style></head><body><div style="font-family:'Segoe UI';font-size:14px;font-style:normal;font-weight:400;line-height:20px"><p>Here’s a <strong>detailed tutorial</strong> on the <code>find</code> command in Linux, one of the most powerful tools for locating files and directories based on a wide range of criteria.</p>
-<hr>
-<h2 id="whatisthefindcommand">🧭 What is the <code>find</code> Command?</h2>
-<p>The <code>find</code> command searches for files and directories in a directory hierarchy. It can filter results based on name, type, size, permissions, modification time, and more.</p>
-<hr>
-<h2 id="basicsyntax">🔧 Basic Syntax</h2>
-<p><span><span></span></span></p><pre loop-creation-data="{&quot;dataType&quot;:&quot;Code&quot;,&quot;data&quot;:{&quot;codeLanguage&quot;:&quot;Shell&quot;,&quot;code&quot;:&quot;find [path] [expression]\n&quot;}}" unfurl="true" lang="en-us"><code preview="Code" class="language-Shell">find [path] [expression]
-</code></pre><span></span><p></p>
-<ul>
-<li><strong><code>[path]</code></strong>: Where to start the search (e.g., <code>/</code>, <code>.</code>, <code>/home/user</code>)</li>
-<li><strong><code>[expression]</code></strong>: Criteria to match (e.g., <code>-name</code>, <code>-type</code>, <code>-size</code>)</li>
-</ul>
-<hr>
-<h2 id="commonexamples">📂 Common Examples</h2>
-<h3 id="1findbyname">1. <strong>Find by Name</strong></h3>
-<p><span><span></span></span></p><pre loop-creation-data="{&quot;dataType&quot;:&quot;Code&quot;,&quot;data&quot;:{&quot;codeLanguage&quot;:&quot;Shell&quot;,&quot;code&quot;:&quot;find . -name \&quot;file.txt\&quot;\n&quot;}}" unfurl="true" lang="en-us"><code preview="Code" class="language-Shell">find . -name "file.txt"
-</code></pre><span></span><p></p>
-<p>🔍 Searches for <code>file.txt</code> in the current directory and subdirectories.</p>
-<ul>
-<li>Case-insensitive:
-<span><span></span><pre loop-creation-data="{&quot;dataType&quot;:&quot;Code&quot;,&quot;data&quot;:{&quot;codeLanguage&quot;:&quot;Shell&quot;,&quot;code&quot;:&quot;find . -iname \&quot;file.txt\&quot;\n&quot;}}" unfurl="true" lang="en-us"><code preview="Code" class="language-Shell">find . -iname "file.txt"
-</code></pre><span></span></span></li>
-</ul>
-<h3 id="2findbyfiletype">2. <strong>Find by File Type</strong></h3>
-<p><span><span></span></span></p><pre loop-creation-data="{&quot;dataType&quot;:&quot;Code&quot;,&quot;data&quot;:{&quot;codeLanguage&quot;:&quot;Shell&quot;,&quot;code&quot;:&quot;find /var/log -type f\n&quot;}}" unfurl="true" lang="en-us"><code preview="Code" class="language-Shell">find /var/log -type f
-</code></pre><span></span><p></p>
-<p>📄 Finds all regular files in <code>/var/log</code>.</p>
-<ul>
-<li>Directories:
-<span><span></span><pre loop-creation-data="{&quot;dataType&quot;:&quot;Code&quot;,&quot;data&quot;:{&quot;codeLanguage&quot;:&quot;Shell&quot;,&quot;code&quot;:&quot;find . -type d\n&quot;}}" unfurl="true" lang="en-us"><code preview="Code" class="language-Shell">find . -type d
-</code></pre><span></span></span></li>
-</ul>
-<h3 id="3findbyextension">3. <strong>Find by Extension</strong></h3>
-<p><span><span></span></span></p><pre loop-creation-data="{&quot;dataType&quot;:&quot;Code&quot;,&quot;data&quot;:{&quot;codeLanguage&quot;:&quot;Shell&quot;,&quot;code&quot;:&quot;find . -name \&quot;*.log\&quot;\n&quot;}}" unfurl="true" lang="en-us"><code preview="Code" class="language-Shell">find . -name "*.log"
-</code></pre><span></span><p></p>
-<p>🧾 Finds all <code>.log</code> files.</p>
-<h3 id="4findbysize">4. <strong>Find by Size</strong></h3>
-<p><span><span></span></span></p><pre loop-creation-data="{&quot;dataType&quot;:&quot;Code&quot;,&quot;data&quot;:{&quot;codeLanguage&quot;:&quot;Shell&quot;,&quot;code&quot;:&quot;find . -size +100M\n&quot;}}" unfurl="true" lang="en-us"><code preview="Code" class="language-Shell">find . -size +100M
-</code></pre><span></span><p></p>
-<p>📦 Finds files larger than 100 MB.</p>
-<ul>
-<li>Smaller than 1 KB:
-<span><span></span><pre loop-creation-data="{&quot;dataType&quot;:&quot;Code&quot;,&quot;data&quot;:{&quot;codeLanguage&quot;:&quot;Shell&quot;,&quot;code&quot;:&quot;find . -size -1k\n&quot;}}" unfurl="true" lang="en-us"><code preview="Code" class="language-Shell">find . -size -1k
-</code></pre><span></span></span></li>
-</ul>
-<h3 id="5findbymodificationtime">5. <strong>Find by Modification Time</strong></h3>
-<p><span><span></span></span></p><pre loop-creation-data="{&quot;dataType&quot;:&quot;Code&quot;,&quot;data&quot;:{&quot;codeLanguage&quot;:&quot;Shell&quot;,&quot;code&quot;:&quot;find . -mtime -7\n&quot;}}" unfurl="true" lang="en-us"><code preview="Code" class="language-Shell">find . -mtime -7
-</code></pre><span></span><p></p>
-<p>🕒 Finds files modified in the last 7 days.</p>
-<ul>
-<li>Modified more than 30 days ago:
-<span><span></span><pre loop-creation-data="{&quot;dataType&quot;:&quot;Code&quot;,&quot;data&quot;:{&quot;codeLanguage&quot;:&quot;Shell&quot;,&quot;code&quot;:&quot;find . -mtime +30\n&quot;}}" unfurl="true" lang="en-us"><code preview="Code" class="language-Shell">find . -mtime +30
-</code></pre><span></span></span></li>
-</ul>
-<h3 id="6findbypermissions">6. <strong>Find by Permissions</strong></h3>
-<p><span><span></span></span></p><pre loop-creation-data="{&quot;dataType&quot;:&quot;Code&quot;,&quot;data&quot;:{&quot;codeLanguage&quot;:&quot;Shell&quot;,&quot;code&quot;:&quot;find . -perm 644\n&quot;}}" unfurl="true" lang="en-us"><code preview="Code" class="language-Shell">find . -perm 644
-</code></pre><span></span><p></p>
-<p>🔐 Finds files with exact permission <code>644</code>.</p>
-<ul>
-<li>Executable by owner:
-<span><span></span><pre loop-creation-data="{&quot;dataType&quot;:&quot;Code&quot;,&quot;data&quot;:{&quot;codeLanguage&quot;:&quot;Shell&quot;,&quot;code&quot;:&quot;find . -perm -u=x\n&quot;}}" unfurl="true" lang="en-us"><code preview="Code" class="language-Shell">find . -perm -u=x
-</code></pre><span></span></span></li>
-</ul>
-<hr>
-<h2 id="combiningwithactions">🔄 Combining with Actions</h2>
-<h3 id="7deletefoundfiles">7. <strong>Delete Found Files</strong></h3>
-<p><span><span></span></span></p><pre loop-creation-data="{&quot;dataType&quot;:&quot;Code&quot;,&quot;data&quot;:{&quot;codeLanguage&quot;:&quot;Shell&quot;,&quot;code&quot;:&quot;find . -name \&quot;*.tmp\&quot; -delete\n&quot;}}" unfurl="true" lang="en-us"><code preview="Code" class="language-Shell">find . -name "*.tmp" -delete
-</code></pre><span></span><p></p>
-<p>⚠️ Deletes all <code>.tmp</code> files. Use with caution!</p>
-<h3 id="8executeacommandoneachfile">8. <strong>Execute a Command on Each File</strong></h3>
-<p><span><span></span></span></p><pre loop-creation-data="{&quot;dataType&quot;:&quot;Code&quot;,&quot;data&quot;:{&quot;codeLanguage&quot;:&quot;Shell&quot;,&quot;code&quot;:&quot;find . -name \&quot;*.log\&quot; -exec gzip {} \\;\n&quot;}}" unfurl="true" lang="en-us"><code preview="Code" class="language-Shell">find . -name "*.log" -exec gzip {} \;
-</code></pre><span></span><p></p>
-<p>📦 Compresses each <code>.log</code> file using <code>gzip</code>.</p>
-<ul>
-<li>Safer with confirmation:
-<span><span></span><pre loop-creation-data="{&quot;dataType&quot;:&quot;Code&quot;,&quot;data&quot;:{&quot;codeLanguage&quot;:&quot;Shell&quot;,&quot;code&quot;:&quot;find . -name \&quot;*.log\&quot; -ok gzip {} \\;\n&quot;}}" unfurl="true" lang="en-us"><code preview="Code" class="language-Shell">find . -name "*.log" -ok gzip {} \;
-</code></pre><span></span></span></li>
-</ul>
-<hr>
-<h2 id="advancedusage">🧠 Advanced Usage</h2>
-<h3 id="9findemptyfilesordirectories">9. <strong>Find Empty Files or Directories</strong></h3>
-<p><span><span></span></span></p><pre loop-creation-data="{&quot;dataType&quot;:&quot;Code&quot;,&quot;data&quot;:{&quot;codeLanguage&quot;:&quot;Shell&quot;,&quot;code&quot;:&quot;find . -empty\n&quot;}}" unfurl="true" lang="en-us"><code preview="Code" class="language-Shell">find . -empty
-</code></pre><span></span><p></p>
-<h3 id="10findfilesownedbyauser">10. <strong>Find Files Owned by a User</strong></h3>
-<p><span><span></span></span></p><pre loop-creation-data="{&quot;dataType&quot;:&quot;Code&quot;,&quot;data&quot;:{&quot;codeLanguage&quot;:&quot;Shell&quot;,&quot;code&quot;:&quot;find /home -user shawn\n&quot;}}" unfurl="true" lang="en-us"><code preview="Code" class="language-Shell">find /home -user shawn
-</code></pre><span></span><p></p>
-<h3 id="11findandprintfiledetails">11. <strong>Find and Print File Details</strong></h3>
-<p><span><span></span></span></p><pre loop-creation-data="{&quot;dataType&quot;:&quot;Code&quot;,&quot;data&quot;:{&quot;codeLanguage&quot;:&quot;Shell&quot;,&quot;code&quot;:&quot;find . -type f -exec ls -lh {} \\;\n&quot;}}" unfurl="true" lang="en-us"><code preview="Code" class="language-Shell">find . -type f -exec ls -lh {} \;
-</code></pre><span></span><p></p>
-<hr>
-<h2 id="testbeforeyouact">🧪 Test Before You Act</h2>
-<p>Always test your <code>find</code> command without <code>-delete</code> or <code>-exec</code> first to ensure it matches the right files.</p>
-<hr>
-<h2 id="summarytable">📘 Summary Table</h2>
+The `find` command is a powerful and versatile tool for searching for files and directories within a specified directory hierarchy in Linux. It can locate files based on a variety of criteria, including name, type, size, modification time, and permissions.
 
-Option | Description
--- | --
--name | Match file name
--type | Match file type (f, d, etc.)
--size | Match file size
--mtime | Match modification time
--perm | Match file permissions
--user | Match file owner
--exec | Run command on each result
--delete | Delete matching files
+### Basic Syntax
 
+The basic syntax for the `find` command is:
 
-<hr>
-<p>Would you like this tutorial as a <strong>printable PDF</strong> or a <strong>cheat sheet</strong> version?</p></div></body></html>
+`find [path] [expression]`
+
+* **`[path]`**: The directory where the search will begin. A period (`.`) represents the current directory.
+* **`[expression]`**: The criteria used to search for files. This can include options, search terms, and actions.
+
+***
+
+### Common Search Criteria
+
+#### 1. By Name 📛
+To find a file by its name, use the `-name` option. This is case-sensitive. For case-insensitive searches, use `-iname`. Wildcards (`*` and `?`) are commonly used with this option.
+
+**Example: Find a file named `report.txt` in the current directory.**
+`find . -name "report.txt"`
+
+**Example: Find all `.log` files in the `/var/log` directory.**
+`find /var/log -name "*.log"`
+
+**Example: Find a file named `project.md` or `Project.md` in the home directory.**
+`find ~ -iname "project.md"`
+
+#### 2. By Type 📂
+Use the `-type` option to search for files of a specific type. Common types include:
+
+* `f`: regular file
+* `d`: directory
+* `l`: symbolic link
+* `c`: character device
+* `b`: block device
+
+**Example: Find all directories in the current directory.**
+`find . -type d`
+
+**Example: Find all symbolic links in the `/etc` directory.**
+`find /etc -type l`
+
+#### 3. By Size ⚖️
+To find files based on their size, use the `-size` option followed by the size and a unit. The size can be specified with a prefix:
+
+* `c`: bytes
+* `k`: kilobytes (1024 bytes)
+* `M`: megabytes (1024 kilobytes)
+* `G`: gigabytes (1024 megabytes)
+
+Prefixes can also be used to specify a size range:
+
+* `+`: greater than
+* `-`: less than
+* No prefix: exactly
+
+**Example: Find all files larger than 100 MB in the `/home` directory.**
+`find /home -type f -size +100M`
+
+**Example: Find all files exactly 5 KB in size.**
+`find . -type f -size 5k`
+
+***
+
+### Combining Criteria
+
+You can combine multiple criteria using logical operators. The default is **AND**, which means all conditions must be met. You can also use **OR** (`-o`) and **NOT** (`!`).
+
+**Example: Find all files ending in `.txt` or `.log` in the current directory.**
+`find . -name "*.txt" -o -name "*.log"`
+
+**Example: Find all files with names that do not contain `.conf` in `/etc`.**
+`find /etc ! -name "*.conf"`
+
+***
+
+### Advanced Actions
+
+The `find` command's true power comes from its ability to perform actions on the located files. The most common action is `-exec`, which executes a command on each file found.
+
+The syntax for `-exec` is:
+
+`-exec [command] {} \;`
+
+* `[command]`: The command to be executed.
+* `{}`: A placeholder for the file path found by `find`.
+* `;`: Terminates the `-exec` command. It is often escaped with a backslash (`\`) to prevent the shell from interpreting it.
+
+#### 1. Delete Files 🗑️
+The `-delete` option is a safer and more efficient alternative to `-exec rm` for deleting files.
+
+**Example: Find and delete all `.bak` files older than 30 days.**
+`find . -name "*.bak" -mtime +30 -delete`
+
+#### 2. Change Permissions 🔒
+You can change file permissions using `chmod` with `-exec`.
+
+**Example: Find all shell scripts and make them executable for the owner.**
+`find . -name "*.sh" -type f -exec chmod u+x {} \;`
+
+#### 3. Copy/Move Files ➡️
+You can move or copy files to a new location.
+
+**Example: Find all files named `data.csv` and move them to `/tmp/backups`.**
+`find . -name "data.csv" -exec mv {} /tmp/backups/ \;`
+
+***
+
+### Time-Based Searches ⌛
+
+The `find` command can also search for files based on their modification, access, or change times.
+
+* `-mtime`: files modified `n` days ago.
+* `-atime`: files accessed `n` days ago.
+* `-ctime`: file status (inode) changed `n` days ago.
+
+The number `n` can be a positive or negative integer:
+* `+n`: more than `n` days ago.
+* `-n`: less than `n` days ago.
+* `n`: exactly `n` days ago.
+
+**Example: Find all files modified within the last 7 days.**
+`find . -mtime -7`
+
+**Example: Find all files that have not been accessed in the last 60 days.**
+`find /var -atime +60`
