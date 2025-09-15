@@ -1,135 +1,251 @@
-# Config Guide - Web Server Install
+Perfect — let’s tailor this for **Rocky Linux** specifically. I’ll walk you through the **Nginx installation**, **configuration**, **troubleshooting**, and then provide a simple **dynamic HTML/JavaScript index.html** that shows the current **Eastern Standard Time** and a **time-based greeting**.
 
-### Step 1: Install NGINX
+---
 
-The first step is to install NGINX on your system. The commands vary depending on your Linux distribution.
+# 🔹 How to Install Nginx on Rocky Linux (Step by Step)
 
-  * **For Debian/Ubuntu:**
-    ```bash
-    sudo apt update
-    sudo apt install nginx
-    ```
-  * **For CentOS/RHEL/Fedora:**
-    ```bash
-    sudo yum install epel-release
-    sudo yum install nginx
-    ```
-  * **For Arch Linux:**
-    ```bash
-    sudo pacman -S nginx
-    ```
+## 1. Update System
 
-Once the installation is complete, NGINX will automatically start. You can verify its status with `sudo systemctl status nginx`. If it's not running, you can start it with `sudo systemctl start nginx`.
+First, make sure your system packages are up to date:
 
------
+```bash
+sudo dnf update -y
+```
 
-### Step 2: Configure the Firewall
+---
 
-You need to allow traffic on ports 80 (HTTP) and 443 (HTTPS) through your firewall. The method for this depends on your firewall software.
+## 2. Install Nginx
 
-  * **For UFW (Uncomplicated Firewall) on Ubuntu/Debian:**
-    NGINX registers with UFW, making configuration simple.
+Rocky Linux includes Nginx in the default repositories.
 
-      * **`Nginx Full`**: Opens both port 80 (HTTP) and 443 (HTTPS).
-      * **`Nginx HTTP`**: Opens only port 80 (HTTP).
-      * **`Nginx HTTPS`**: Opens only port 443 (HTTPS).
+```bash
+# Install nginx
+sudo dnf install -y nginx
 
-    <!-- end list -->
+# Enable it to start at boot
+sudo systemctl enable nginx
 
-    ```bash
-    sudo ufw allow 'Nginx Full'
-    sudo ufw enable
-    ```
+# Start nginx now
+sudo systemctl start nginx
 
-    You can check the status with `sudo ufw status`.
+# Check status
+systemctl status nginx
+```
 
-  * **For `firewalld` on CentOS/RHEL/Fedora:**
+If successful, you should see **“active (running)”**.
 
-    ```bash
-    sudo firewall-cmd --permanent --add-service=http
-    sudo firewall-cmd --permanent --add-service=https
-    sudo firewall-cmd --reload
-    ```
+---
 
-    Verify the changes with `sudo firewall-cmd --list-all`.
+## 3. Configure Firewall
 
------
+If you have `firewalld` running, allow HTTP/HTTPS traffic.
 
-### Step 3: Configure the Web Server
+```bash
+# Allow HTTP
+sudo firewall-cmd --zone=public --add-service=http --permanent
 
-NGINX uses server blocks (similar to Apache's virtual hosts) to manage configurations for different domains or subdomains. A basic configuration is often provided by default.
+# Allow HTTPS
+sudo firewall-cmd --zone=public --add-service=https --permanent
 
-  * **Default Configuration File:**
-      * The main configuration file is located at `/etc/nginx/nginx.conf`.
-      * Server block files are typically stored in `/etc/nginx/sites-available/` and are enabled by creating a symbolic link to `/etc/nginx/sites-enabled/`.
+# Reload firewall rules
+sudo firewall-cmd --reload
+```
 
-#### Creating a Custom Server Block
+---
 
-1.  **Create a Directory for Your Website:**
-    Let's create a directory for a sample website called `mywebsite.com`.
-    ```bash
-    sudo mkdir -p /var/www/mywebsite.com/html
-    ```
-2.  **Create a Sample HTML File:**
-    Create a basic `index.html` file to test the server block.
-    ```bash
-    echo "<h1>Welcome to My Website!</h1>" | sudo tee /var/www/mywebsite.com/html/index.html
-    ```
-3.  **Adjust Permissions:**
-    Set the correct ownership to the NGINX user (`www-data` on Debian/Ubuntu, `nginx` on CentOS).
-    ```bash
-    sudo chown -R www-data:www-data /var/www/mywebsite.com/html
-    sudo chmod -R 755 /var/www/mywebsite.com
-    ```
-4.  **Create the NGINX Server Block File:**
-    Create a new server block file for your website.
-    ```bash
-    sudo nano /etc/nginx/sites-available/mywebsite.com
-    ```
-    Add the following configuration. This is a basic setup that listens on port 80 and serves files from our new directory.
-    ```nginx
-    server {
-        listen 80;
-        listen [::]:80;
+## 4. Verify Installation
 
-        root /var/www/mywebsite.com/html;
-        index index.html index.htm index.nginx-debian.html;
+Open your browser and go to:
 
-        server_name mywebsite.com www.mywebsite.com;
+```
+http://<your-server-ip>
+```
 
-        location / {
-            try_files $uri $uri/ =404;
+Or test with `curl`:
+
+```bash
+curl -I http://localhost
+```
+
+You should see a **200 OK** response.
+
+---
+
+## 5. Create a Custom Website
+
+By default, Nginx serves files from `/usr/share/nginx/html`.
+Let’s create our own site.
+
+```bash
+sudo mkdir -p /var/www/mysite
+sudo nano /var/www/mysite/index.html
+```
+
+Paste the following HTML/JavaScript code:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Nginx Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f9;
+            text-align: center;
+            margin-top: 15%;
+            color: #333;
         }
-    }
-    ```
-5.  **Enable the Server Block:**
-    Create a symbolic link from the `sites-available` directory to the `sites-enabled` directory.
-    ```bash
-    sudo ln -s /etc/nginx/sites-available/mywebsite.com /etc/nginx/sites-enabled/
-    ```
-6.  **Test NGINX Configuration and Restart:**
-    Before restarting, always test your configuration for syntax errors.
-    ```bash
-    sudo nginx -t
-    ```
-    If the test is successful, restart NGINX to apply the changes.
-    ```bash
-    sudo systemctl restart nginx
-    ```
+        h1 {
+            font-size: 3em;
+        }
+        p {
+            font-size: 1.5em;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="greeting"></h1>
+    <p id="datetime"></p>
 
------
+    <script>
+        function updatePage() {
+            // Get current UTC time and convert to Eastern Time (EST/EDT)
+            const now = new Date();
+            // Eastern offset: -5 hours (EST), -4 hours (EDT). We'll assume ET auto-adjusts.
+            const est = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
 
-### Step 4: Access Your Local Server
+            const hours = est.getHours();
+            const minutes = est.getMinutes().toString().padStart(2, '0');
+            const seconds = est.getSeconds().toString().padStart(2, '0');
 
-You can now access your new website. If you are on the same machine, you can use `localhost` or the server's IP address. If you are on another machine in the same network, use the server's IP address.
+            // Greeting logic
+            let greeting = "Good evening";
+            if (hours < 12) {
+                greeting = "Good morning";
+            } else if (hours < 18) {
+                greeting = "Good afternoon";
+            }
 
-  * **Find Your IP Address:**
+            // Update HTML
+            document.getElementById("greeting").textContent = greeting + "!";
+            document.getElementById("datetime").textContent =
+                `Current Eastern Time: ${est.toDateString()} ${hours}:${minutes}:${seconds}`;
+        }
 
-    ```bash
-    ip addr show
-    ```
+        // Update every second
+        setInterval(updatePage, 1000);
+        updatePage();
+    </script>
+</body>
+</html>
+```
 
-    Look for the `inet` address under your active network interface (e.g., `eth0` or `enp0s3`).
+---
 
-  * **Access the Website:**
-    Open a web browser and navigate to `http://your_server_ip`. You should see the "Welcome to My Website\!" message.
+## 6. Point Nginx to the New Web Root
+
+Edit the default config:
+
+```bash
+sudo nano /etc/nginx/nginx.conf
+```
+
+Find the `server { ... }` block and change:
+
+```nginx
+root /var/www/mysite;
+index index.html;
+```
+
+Save, then test configuration:
+
+```bash
+sudo nginx -t
+```
+
+If no errors:
+
+```bash
+sudo systemctl reload nginx
+```
+
+Now visit your server in a browser and you’ll see:
+
+* A greeting: “Good morning / Good afternoon / Good evening”
+* The **live current date & time in Eastern Time**
+
+---
+
+# 🔹 Troubleshooting Tips
+
+### ✅ Nginx won’t start
+
+Check for syntax errors:
+
+```bash
+sudo nginx -t
+```
+
+If config errors are reported, fix them and retry:
+
+```bash
+sudo systemctl restart nginx
+```
+
+---
+
+### ✅ Port already in use
+
+If port `80` is taken:
+
+```bash
+sudo ss -tulpn | grep :80
+```
+
+If Apache (`httpd`) is running:
+
+```bash
+sudo systemctl stop httpd
+sudo systemctl disable httpd
+```
+
+---
+
+### ✅ Firewall issues
+
+Make sure `firewalld` allows HTTP/HTTPS:
+
+```bash
+sudo firewall-cmd --list-all
+```
+
+If not, re-run the firewall rules from step 3.
+
+---
+
+### ✅ SELinux blocking web content
+
+Rocky Linux has SELinux enabled by default. If Nginx can’t read files:
+
+```bash
+sudo chcon -Rt httpd_sys_content_t /var/www/mysite
+```
+
+---
+
+### ✅ Logs
+
+* Error log: `/var/log/nginx/error.log`
+* Access log: `/var/log/nginx/access.log`
+
+Check errors after changes.
+
+---
+
+✅ You now have Nginx running on **Rocky Linux** with a **dynamic greeting page**!
+
+---
+
+Would you like me to also show you how to set this up with **HTTPS using Let’s Encrypt (Certbot)** so the site is secure, or keep it just HTTP for now?
