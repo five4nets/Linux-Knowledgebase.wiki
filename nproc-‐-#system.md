@@ -1,3 +1,3 @@
 nproc
 
-Shows the number of cores Linux is using
+Shows the number of cores Linux is using...it's that simple.
