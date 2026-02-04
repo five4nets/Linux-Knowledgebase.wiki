@@ -174,3 +174,7 @@ sudo apt install -y libreoffice
 ---
 
 If you want, I can also build you a **single script** that installs all 15 apps in one go.
+
+
+## RESOURCES
+https://www.tecmint.com/ubuntu-apps-for-beginners/
