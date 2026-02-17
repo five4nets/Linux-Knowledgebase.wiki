@@ -13,7 +13,7 @@ A Linux bridge behaves like a virtual switch. It forwards Ethernet frames betwee
 - Advanced setups like OpenStack, KVM, Proxmox, or pfSense VMs  
 
 A bridge interface (e.g., `br0`) becomes your new “primary” interface, and your physical NIC (e.g., `eth0`) becomes a port on that bridge.
-
+https://cycle.io/learn/understanding-linux-bridges
 ---
 
 # **2. Check if bridging tools are installed**
