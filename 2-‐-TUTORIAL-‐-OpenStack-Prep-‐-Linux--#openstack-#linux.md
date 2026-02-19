@@ -33,6 +33,8 @@ By the end of this phase, you will be able to:
 - Ubuntu Docs: *Systemd*  
 - DigitalOcean: *How To Use Systemctl*  
 - Ubuntu Wiki: *Systemd Overview*
+- Systemd Explained: How to Manage Linux Services Easily
+  https://youtu.be/Kzpm-rGAXos?si=4k0sfQE8p5ynGqQ1
 
 ---
 
