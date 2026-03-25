@@ -2,7 +2,8 @@
 
 ***
 
-### Initial configuration
+# 🚀 Baseline configuration for Ubuntu Server
+
 
 ```bash
 sudo apt update -y && sudo apt upgrade -y
