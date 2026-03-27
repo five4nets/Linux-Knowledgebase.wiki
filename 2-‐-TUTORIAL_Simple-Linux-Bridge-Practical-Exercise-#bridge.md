@@ -445,5 +445,3 @@ To extend this exercise:
 - **Add a third NIC** on `bridge-vm` to a third VMnet and include it in `br0`.
 - **Introduce VLANs** on the bridge and tag traffic between VMs.
 - Use this pattern as a **virtual switch** in front of a router VM (e.g., pfSense, RouterOS) for more complex homelab topologies.
-
-If you want, next step we can layer VLANs on top of this exact setup and turn `bridge-vm` into a trunking switch.
