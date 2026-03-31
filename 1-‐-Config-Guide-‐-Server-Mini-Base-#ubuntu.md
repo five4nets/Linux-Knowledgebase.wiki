@@ -12,6 +12,8 @@ sudo apt update -y && sudo apt upgrade -y
 sudo apt install btop -y
 sudo apt install tree -y
 sudo apt install nano -y
+sudo apt install suckless-tools -y
+sudo apt install net-tools -y
 
 # Should already be installed in Ubuntu 24.04
 #sudo apt install net-tools -y
