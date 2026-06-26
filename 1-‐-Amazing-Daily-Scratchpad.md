@@ -24,7 +24,7 @@ Use this command to create the iso file (seed.iso) for cloud-init
 genisoimage -output seed.iso -volid cidata -joliet -rock user-data meta-data
 ```
 
-Search for locally generated keys, view and copy the public key for sharing on other hosts for verifying your host identity and authorizing your host.
+Search for locally generated key. Generate a new key pair. View and copy the public key for sharing on other hosts and for verifying your host identity and authorizing your host.
 ```
 ls -lah ~/.ssh
 ssh-keygen -t ed25519
