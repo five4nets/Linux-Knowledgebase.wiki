@@ -2,6 +2,13 @@
 
 ***
 
+_Tuesday, July 21, 2026_
+
+```
+hostnamectl
+
+
+***
 _Thursday, June 25, 2026_
 
 ```
