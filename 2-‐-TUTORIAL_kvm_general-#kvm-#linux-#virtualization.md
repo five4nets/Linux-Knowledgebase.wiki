@@ -82,6 +82,7 @@ sudo usermod -aG kvm $USER
 
 **Log out and back in** to apply group membership.
 
+**https://cloud-images.ubuntu.com/**
 ---
 
 # 🧭 5. **Verify KVM Installation**
