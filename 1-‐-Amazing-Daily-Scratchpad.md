@@ -1,5 +1,12 @@
 ## Amazing Daily Scratchpad for Linux Commands and Configs
 
+### ***Tuesday, September 29, 2026***
+```bash
+
+```
+
+
+***
 ### ***Tuesday, August 4, 2026***
 ```bash
 du (displays disk usage of current directory)
@@ -87,7 +94,6 @@ sudo nmap -sn 192.168.1.0/24
 ```
 
 ***
-
 ### ***Wednesday, June 24, 2026***
 
 Use this command to create the iso file (seed.iso) for cloud-init
